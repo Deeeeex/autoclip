@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "commit": "b2708b5af9fe362ec2e0ef255f01c7d02f210538",
+  "tracked_changes": false,
+  "group": "frontend",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "frontend_lint",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_sec": 18.08
+    },
+    {
+      "name": "frontend_typecheck",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_sec": 32.11
+    },
+    {
+      "name": "frontend_test",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_sec": 559.81
+    },
+    {
+      "name": "frontend_build",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_sec": 80.69
+    }
+  ]
+}

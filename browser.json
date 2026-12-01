@@ -1,0 +1,65 @@
+{
+  "source_commit": "b2708b5af9fe362ec2e0ef255f01c7d02f210538",
+  "environment": "macOS, Chrome, source Web app",
+  "bundled_example": {
+    "duration": 531.301917,
+    "drafts": [
+      {
+        "row": "过去一年的教训与下一年的风险 · 镜头 1/2\n7:11.471–7:37.2",
+        "time": 431.471,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "row": "过去一年的教训与下一年的风险 · 镜头 2/2\n0:11.28–0:32.23",
+        "time": 11.28,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "row": "与 AI 的对话隐私\n3:22.452–3:56.16",
+        "time": 202.452,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "clips": [
+      {
+        "row": "Why your chats with AI deserve legal privilege\n3:22–7:11",
+        "time": 202,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "row": "Superintelligence won’t erase humanity — the real risk is the next 12 months\n7:11–8:51",
+        "time": 431,
+        "width": 960,
+        "height": 540
+      },
+      {
+        "row": "We over-diversified, then refocused: how OpenAI fixed its strategy\n0:00–3:22",
+        "time": 0,
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "errors": []
+  },
+  "pagination_fixture": {
+    "before_rows": 20,
+    "after_rows": 103,
+    "requests": [
+      {
+        "page": 1,
+        "size": 100
+      },
+      {
+        "page": 2,
+        "size": 100
+      }
+    ],
+    "last_row": 103,
+    "seek_seconds": 510,
+    "browser_errors": []
+  }
+}
