@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>原话重剪 · AutoClip Studio #1079</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#222826;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(1180px,93%);margin:5vh auto}header,nav,.head,.under{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.head,.under{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #d2dad6;font-weight:600;color:#315346}header span, time,small{font:12px/1.5 ui-monospace,monospace;letter-spacing:.04em}h1{font-size:clamp(25px,3vw,39px);line-height:1.2;margin:28px 0 20px;font-weight:680}button,a{color:inherit;font:inherit;cursor:pointer}button{border-radius:10px;background:white;border:1px solid #d6ded9;text-align:left;padding:10px 16px}nav button{flex:1;min-width:170px;font-weight:600;display:flex;gap:8px;align-items:center;justify-content:space-between}button:hover{border-color:#54816e}nav button[aria-pressed=true]{background:#114d3e;color:white;border-color:#114d3e}button small{font-weight:400;opacity:.8}section{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:17px}article,aside{padding:15px;border-radius:16px;background:white;border:1px solid #dbe1dd;min-width:0}video{background:#0c1511;aspect-ratio:16/9;width:100%;display:block;border-radius:10px}a{color:#18644e;text-underline-offset:4px}article p{margin:15px 4px 5px}.head{padding:0 4px 10px}.head time{color:#154b39;font-size:14px}#rows{max-height:433px;overflow-y:auto}#rows button{display:block;width:100%;margin:0 0 9px;overflow-wrap:anywhere;font-size:14px;color:#3e4a45}#rows strong{display:block;margin-bottom:5px;font-weight:550;color:#184c3d}#rows button[aria-current=true]{background:#eef9f2;border-color:#5ea083}#rows span{float:right;font:12px/2 ui-monospace,monospace;color:#43665b}.under{margin-top:14px;font-size:13px;justify-content:flex-start}.under button{color:#084d3b;padding:5px 12px}footer{font-size:13px;color:#627069;margin-top:26px;border-top:1px solid #d7ded9;padding-top:15px}footer p{margin:6px 0}@media(max-width:770px){main{margin:2vh auto}section{grid-template-columns:1fr}nav{gap:7px}nav button{min-width:44%;padding:8px;font-size:13px}#rows{max-height:none}.under{gap:9px}}
+</style>
+<main>
+<header>AutoClip Studio <span>#1079 / 本地实测</span></header>
+<h1>同一段访谈，换个主题怎么剪？</h1>
+<nav aria-label="版本"></nav>
+<section>
+<article>
+<video controls playsinline preload="metadata"></video>
+<p id="note"></p>
+<div class="under"><button id="match">回原片听上下文</button><a id="mp4">打开 MP4</a><a id="srt">字幕文件</a><a href="studio.png">查看 Studio 选句</a></div>
+</article>
+<aside><div class="head"><strong>点击原话定位</strong><time id="order"></time></div><div id="rows"></div></aside>
+</section>
+<footer>
+<p>前两版使用离线 Qwen 模型从同一组字幕里选句，经 Studio 另存后实际导出。第三版由人调整了第一版的顺序。右侧时间是原素材中的位置。</p>
+<p>素材节选自 The U.S. Army 的 <a href="https://commons.wikimedia.org/wiki/File:Q%26A_with_Army_astronaut_in_space_UhfK9nxfRNQ.webm">Q&amp;A with Army astronaut in space</a>，Elliot Valdez、Sean Kimmons 制作，依据 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 重剪、加字幕及转码。</p>
+</footer></main>
+<script>
+const items=[{"slug": "flying", "name": "飞行与深造", "note": "在前半段草稿里添加后半段的原话，合并重复片段后，请本地模型选择讲述飞行和求学经历的句子。", "src": "flying.mp4", "seconds": 9.133, "sha256": "30bbfd579a6aaea2fba601b4405345568ed6cd14834c174b109762080215dbbc", "quotes": [{"id": 3, "label": "我选择了飞行", "first": 3949, "last": 4032, "text": "I was very fortunate to be able to pursue my passion for aviation.", "offset": 0.0}, {"id": 4, "label": "继续深造", "first": 4038, "last": 4173, "text": "I was able to get advanced degrees because of the Army opportunities that I sought out.", "offset": 3.467}]}, {"slug": "goals", "name": "目标与行动", "note": "同样的 7 句原话，只把主题换成未来五年的目标和如何请教领导。", "src": "goals.mp4", "seconds": 11.633, "sha256": "5eefd49a0b8c1f206b2bd056ba303e0f4bb31a3afbb0c2fbb4a36bd29b9e8976", "quotes": [{"id": 5, "label": "五年、七年后，你想在哪里？", "first": 4180, "last": 4343, "text": "And the biggest advice I can give to soldiers is to have a goal and to think five, seven years out, where do you want to be?", "offset": 0.0}, {"id": 6, "label": "向上级请教如何实现目标", "first": 4343, "last": 4459, "text": "And then talk to your leaders and see what you can do to make that happen.", "offset": 6.8}]}, {"slug": "final-ai", "name": "先讲结果", "note": "采用第一版建议后，手动把获得学位移到开头。两句话的声音与画面一起调换。", "src": "final-ai.mp4", "seconds": 9.132, "sha256": "60edcc52369017fd250cef31033e4282ab382a03ca2f41735825757263786fb8", "quotes": [{"id": 4, "label": "继续深造", "first": 4038, "last": 4173, "text": "I was able to get advanced degrees because of the Army opportunities that I sought out.", "offset": 0.0}, {"id": 3, "label": "我选择了飞行", "first": 3949, "last": 4032, "text": "I was very fortunate to be able to pursue my passion for aviation.", "offset": 5.633}]}, {"slug": "source", "name": "原回答", "note": "同一段公开访谈，按原顺序播放。7 个候选句的边界经过人工校对。", "src": "source.mp4", "seconds": 38.291, "sha256": "38fa9a08b7c279844c4f6f482e181c8db1e1a2bef97517128998888a321934db", "quotes": [{"id": 1, "label": "军营里的机会", "first": 3630, "last": 3841, "text": "Sure, one of the things that I really like to point out to soldiers and to civilians that are outside the military is that the Army is so diverse in the opportunities that it offers you.", "offset": 0.0}, {"id": 2, "label": "找到你的热爱", "first": 3841, "last": 3949, "text": "And no matter what your passion is, you really can find it within the Army.", "offset": 8.791666666666666}, {"id": 3, "label": "我选择了飞行", "first": 3949, "last": 4032, "text": "I was very fortunate to be able to pursue my passion for aviation.", "offset": 13.291666666666666}, {"id": 4, "label": "继续深造", "first": 4038, "last": 4173, "text": "I was able to get advanced degrees because of the Army opportunities that I sought out.", "offset": 17.0}, {"id": 5, "label": "五年、七年后，你想在哪里？", "first": 4180, "last": 4343, "text": "And the biggest advice I can give to soldiers is to have a goal and to think five, seven years out, where do you want to be?", "offset": 22.916666666666668}, {"id": 6, "label": "向上级请教如何实现目标", "first": 4343, "last": 4459, "text": "And then talk to your leaders and see what you can do to make that happen.", "offset": 29.708333333333332}, {"id": 7, "label": "天空不是极限", "first": 4459, "last": 4548, "text": "The opportunities really are endless and the sky is not the limit.", "offset": 34.541666666666664}]}]
+const find=s=>document.querySelector(s), video=find('video'), rows=find('#rows')
+let selected=0, current=0
+function mark(){
+ current=Math.max(0,items[selected].quotes.findLastIndex(q=>q.offset<=video.currentTime+0.0001))
+ Array.from(rows.children).forEach((el,i)=>el.setAttribute('aria-current',String(i===current)))
+}
+function jump(t){
+ const seek=()=>{video.currentTime=t;mark()}
+ if(video.readyState>=1) seek()
+ else video.onloadedmetadata=()=>{video.onloadedmetadata=null;seek()}
+ video.play().catch(()=>{})
+}
+function show(i){
+ video.pause();video.onloadedmetadata=null;selected=i
+ const item=items[i];video.src=item.src
+ Array.from(find('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ find('#note').textContent=item.note;find('#mp4').href=item.src
+ find('#srt').hidden=i===3;find('#srt').href=item.slug+'.srt';find('#match').hidden=i===3
+ find('#order').textContent=item.quotes.map(q=>q.id).join(' → ')
+ rows.replaceChildren()
+ item.quotes.forEach(q=>{
+ const button=document.createElement('button'),title=document.createElement('strong'),stamp=document.createElement('span')
+ const s=q.first/24;stamp.textContent=Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');title.textContent=q.id+'  '+q.label
+ button.append(stamp,title,q.text);button.onclick=()=>jump(q.offset);rows.append(button)
+ });rows.scrollTop=0;mark()
+}
+items.forEach((item,i)=>{
+ const b=document.createElement('button'),time=document.createElement('small')
+ time.textContent=item.seconds.toFixed(3)+' s';b.append(item.name,time);b.onclick=()=>show(i);find('nav').append(b)
+})
+find('#match').onclick=()=>{const q=items[selected].quotes[current];show(3);jump(Math.max(0,items[3].quotes[q.id-1].offset-2))}
+video.ontimeupdate=mark;show(0)
+</script></html>
