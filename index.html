@@ -1,0 +1,188 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>原话重剪 · AutoClip 概念试验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101212;color:#f1f1eb;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--a:#d6fa78;--mut:#a5aca9;--line:#353a39;--card:#1c1f1f}
+body>main{max-width:1264px;margin:auto;padding:0 4vw}button,a{font:inherit;cursor:pointer;color:inherit}button{border:0;background:none;padding:0}a{text-underline-offset:4px}button:hover,a:hover{color:var(--a)}button:focus-visible,a:focus-visible{outline:2px solid var(--a)}button:disabled{opacity:.38;cursor:default}
+header,.row,footer,nav,.top,.actions,.headbar,.bank,.guide,.card{display:flex;align-items:center}header,.top,.headbar,.bank,footer,.guide,.actions{justify-content:space-between}
+header{height:66px;border-bottom:1px solid var(--line);color:var(--mut);font-size:13px}header b{font-size:18px;letter-spacing:-.5px;color:#f2f2ee}header b i{display:inline-block;width:15px;height:15px;background:var(--a);transform:skew(-22deg);border-right:4px solid var(--a);box-shadow:inset -4px 0 #101212;margin:0 10px 0 5px}header span{margin:0 10px;color:#67706d}header em{color:var(--a);font-style:normal}small,.mono,.num,time{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px;line-height:1.32}p{line-height:1.65;color:var(--mut);font-size:13px}h2{font-size:16px;font-weight:550}.top{padding:22px 0;gap:14px}h1+p{margin-top:6px}
+nav{padding:4px;border:1px solid var(--line);background:#1b1f1d;border-radius:11px;gap:4px}nav button{padding:11px 16px;border-radius:7px;color:#b6beba;font-weight:500;min-width:80px;white-space:nowrap}nav button.on{background:var(--a);color:#192010;font-weight:650}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}video{width:100%;display:block;aspect-ratio:16/9;background:#080909;object-fit:contain}.screen{position:relative;border-radius:12px;overflow:hidden;background:#000}.headbar{margin:16px 0 13px;gap:10px}.headbar small{color:var(--mut)}.preview{min-width:0}
+#strip{display:flex;gap:3px;height:68px}#strip button{overflow:hidden;min-width:0;position:relative;background-size:cover;background-position:center 44%;border-radius:6px;text-align:left;background-color:#272e2d;isolation:isolate}#strip button:before{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#101211cc,#1b201b66);z-index:-1}#strip button.here{box-shadow:inset 0 0 0 2px var(--a);color:var(--a)}#strip button span{position:absolute;bottom:10px;left:10px;right:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 12px ui-monospace,Menlo,monospace}
+#stamp{font-size:12px;color:var(--a)}.actions{margin-top:15px;gap:12px;flex-wrap:wrap}.actions a,.actions button{font-size:13px;line-height:18px}.actions b{font-weight:500;color:var(--a)}
+aside{background:var(--card);border-radius:12px;border:1px solid #2e3231;min-width:0;padding:0 16px}.bank{padding:17px 1px 15px}.guide{color:#98a19c;font-size:11px;padding:0 0 8px}.bank button{font-size:12px;color:#c1c7c4}.card{border-top:1px solid var(--line);min-height:58px;gap:9px}.num{width:22px;font-size:13px;color:#929b97}.card.active .num,.card.active .pick{color:var(--a)}.pick{display:flex;flex:1;flex-direction:column;overflow:hidden;text-align:left;gap:4px;color:#e4e6e2}.pick strong{font-size:14px;font-weight:520;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pick time{color:#a6b0aa;font-size:11px}.tag{padding:6px 8px;font-size:12px;background:#272c2b;border:1px solid #3e4644;color:#bdc5c1;min-width:43px;border-radius:6px;white-space:nowrap}.tag.op{background:#d6fa78;color:#18210f;border-color:var(--a)}.tag.lock{background:#333f26;border-color:#576d37;color:var(--a)}#msg{font-size:13px;line-height:1.65;padding:12px 0 15px;min-height:60px;color:#bac3bd;border-top:1px solid var(--line)}#msg.warn{color:#ffbf7c}.card .order{width:22px;color:var(--a);text-align:right;font-size:12px}.card:not(.included) .pick strong{color:#98a09d}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0 30px;gap:18px;color:#929c98;line-height:1.8;font-size:12px}footer details{flex:1}summary{cursor:pointer;color:#c3cac7}footer a{color:#c3cac7}#quote{line-height:1.45;margin-top:14px;min-height:42px;color:#d7dcd9;font-size:14px}.muted{color:var(--mut);font-size:12px}
+@media(min-width:1350px){body>main{padding:0 30px}.card{min-height:64px}}
+@media(max-width:1020px){.grid{gap:17px;grid-template-columns:1.12fr 1fr}body>main{padding:0 2.5vw}.tag{min-width:36px;padding:5px}.card{gap:6px;min-height:53px}aside{padding:0 12px}.num{width:18px}}
+@media(max-width:790px){body>main{padding:0 4vw}.grid{grid-template-columns:1fr}header{height:52px}.top{align-items:start;flex-direction:column;padding:16px 0}.top h1{font-size:26px}nav{width:100%}nav button{flex:1;padding:9px 6px}footer{display:block}footer details{margin-bottom:15px}#strip{height:50px}.card{min-height:60px}.card .order{width:18px}.pick strong{font-size:13px}.tag{font-size:11px}header small{display:none}#quote{min-height:0}#stamp{font-size:11px}}
+</style>
+<main><header><div><b><i></i>AutoClip</b> <span>/</span> 原话重剪 <span>·</span><em>本地原型</em></div><small>STUDIO &nbsp; / &nbsp; EXPERIMENT 01</small></header>
+<div class="top"><div><h1>天空不是极限</h1><p>把访谈的最后一句放在开头，听听 15 秒和 30 秒能讲出怎样的故事。</p></div>
+<nav aria-label="成片时长"><button data-budget="0">原回答</button><button data-budget="15">15 秒内</button><button data-budget="30">30 秒内</button></nav></div>
+<div class="grid"><section class="preview">
+<div class="screen"><video id="player" playsinline controls preload="auto" poster="poster.jpg" aria-label="访谈视频"></video></div>
+<div class="headbar"><h2 id="name"></h2><span id="stamp" class="mono"></span></div>
+<div id="strip"></div><div class="actions"><button id="restart">▶　从头播放</button><button id="back"></button><span id="exports"></span></div>
+<div id="quote" lang="en"></div>
+</section>
+<aside><div class="bank"><h2>原片里的 7 句话</h2><button id="reset">↺　重置</button></div>
+<div class="guide"><span>点句子听原片　·　按原片时间排列</span><span>开场　　锁定　　顺序</span></div>
+<div id="choices"></div><div role="status" id="msg"></div></aside>
+</div>
+<footer><details><summary>试验说明与素材署名</summary>分句、中文摘要和内容优先级由人工设定。自动选句按时间上限和锁定条件枚举组合，同一句只出现一次。第 6 句依赖第 5 句。两个预设和原回答用 AutoClip 渲染。自选组合用浏览器在原回答上跳转预听，切点可能有延迟。下载的 JSON 是本地场景清单。<br>
+英文访谈摘编自 <a href="https://commons.wikimedia.org/wiki/File:Q%26A_with_Army_astronaut_in_space_UhfK9nxfRNQ.webm">Q&amp;A with Army astronaut in space</a>，The U.S. Army，Elliot Valdez 与 Sean Kimmons 制作。<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。样片经过节选、重排、加字幕和编码。</details><a href="https://github.com/zhouxiaoka/autoclip/issues/1079">查看上游讨论 ↗</a></footer></main>
+<script>
+const data=[
+  {
+    "id": 1,
+    "label": "军营里的机会",
+    "first": 3630,
+    "last": 3841,
+    "text": "Sure, one of the things that I really like to point out to soldiers and to civilians that are outside the military is that the Army is so diverse in the opportunities that it offers you."
+  },
+  {
+    "id": 2,
+    "label": "找到你的热爱",
+    "first": 3841,
+    "last": 3949,
+    "text": "And no matter what your passion is, you really can find it within the Army."
+  },
+  {
+    "id": 3,
+    "label": "我选择了飞行",
+    "first": 3949,
+    "last": 4032,
+    "text": "I was very fortunate to be able to pursue my passion for aviation."
+  },
+  {
+    "id": 4,
+    "label": "继续深造",
+    "first": 4038,
+    "last": 4173,
+    "text": "I was able to get advanced degrees because of the Army opportunities that I sought out."
+  },
+  {
+    "id": 5,
+    "label": "五年、七年后，你想在哪里？",
+    "first": 4180,
+    "last": 4343,
+    "text": "And the biggest advice I can give to soldiers is to have a goal and to think five, seven years out, where do you want to be?"
+  },
+  {
+    "id": 6,
+    "label": "向上级请教如何实现目标",
+    "first": 4343,
+    "last": 4459,
+    "text": "And then talk to your leaders and see what you can do to make that happen."
+  },
+  {
+    "id": 7,
+    "label": "天空不是极限",
+    "first": 4459,
+    "last": 4548,
+    "text": "The opportunities really are endless and the sky is not the limit."
+  }
+]
+const el=id=>document.getElementById(id), v=el("player"), pad=n=>('0'+n).slice(-2), byId=id=>data[id-1]
+const duration=id=>byId(id).last-byId(id).first, sum=ids=>ids.reduce((a,id)=>a+duration(id),0), time=f=>pad(Math.floor(f/1440))+':'+pad(Math.floor(f/24)%60)+'.'+Math.floor(f%24*10/24)
+let cap=15, opener=7, locks=new Set([5]), ids=[], kind, bad=false, mode, at=0, file='',token=0
+const srcStart=id=>(byId(id).first-data[0].first)/24, srcEnd=id=>(byId(id).last-data[0].first)/24
+const all=data.map(q=>q.id)
+function solve(){
+ if(!cap)return all.slice()
+ const must=new Set(locks)
+ if(opener)must.add(opener)
+ if(must.has(6))must.add(5)
+ let best=[...must].sort((a,b)=>a-b), score=-1
+ for(let mask=1;mask<128;mask++){
+  let list=all.filter(id=>mask&(1<<(id-1)))
+  if([...must].some(id=>!list.includes(id))||sum(list)>cap*24||(list.includes(6)&&!list.includes(5)))continue
+  let rank=list.reduce((a,id)=>a+[0,1,3,6,5,10,8,9][id],0)
+  if(rank>score){score=rank;best=list}
+ }
+ return opener?[opener,...best.filter(id=>id!==opener)]:best
+}
+function sourceSeek(t){
+ if(!Number.isFinite(t))return
+ if(t!==0||v.currentTime>0)v.currentTime=t
+}
+function load(key,t,auto){
+ const tick=++token;v.pause()
+ const play=()=>{if(tick!==token)return;sourceSeek(t);if(auto)v.play().catch(()=>{})}
+ if(file!==key){file=key;v.poster=key==='source'?'q1.jpg':'poster.jpg';v.src=key+'.mp4';v.load()}
+ if(v.readyState>=1)play()
+ else v.addEventListener('loadedmetadata',play,{once:true})
+}
+function show(id){
+ for(let b of document.querySelectorAll('.card'))b.classList.toggle('active',+b.dataset.id===id)
+ for(let b of document.querySelectorAll('#strip button'))b.classList.toggle('here',+b.dataset.id===id)
+ el('quote').textContent=byId(id).text
+}
+function playback(index=0,auto=true){
+ mode='cut';at=index
+ const id=ids[index], jump=kind==='source'||kind==='live'
+ let t=jump?srcStart(id):sum(ids.slice(0,index))/24
+ load(jump?'source':kind,t,auto)
+ el('back').textContent=cap?'对照原回答 ↗':'切到 15 秒版 ↗'
+ show(id)
+}
+function audition(id){
+ mode='single';at=id
+ load('source',srcStart(id),true)
+ el('back').textContent='↩ 回到当前版本'
+ show(id)
+}
+function follow(){
+ if(!v.paused&&!v.seeking&&v.readyState>=2){
+ let t=v.currentTime
+ if(mode==='single'){
+   if(t>=srcEnd(at)-.018)v.pause()
+ }else if(kind==='live'){
+   let id=ids[at]
+   if(t>=srcEnd(id)-.02){
+    if(at===ids.length-1)v.pause()
+    else {at++;sourceSeek(srcStart(ids[at]));show(ids[at])}
+   }else if(t<srcStart(id)-.12)sourceSeek(srcStart(id))
+ }else{
+  let now=kind==='source'?ids.filter(i=>srcStart(i)<=t).length-1:ids.filter((i,j)=>sum(ids.slice(0,j))/24<=t).length-1
+  now=Math.max(0,now)
+  if(at!==now){at=now;show(ids[at])}
+ }
+ }
+ requestAnimationFrame(follow)
+}
+function paint(){
+ ids=solve()
+ let length=cap?sum(ids):data[6].last-data[0].first
+ bad=!!cap&&length>cap*24
+ kind=!cap?'source':ids.join()==='7,3,5'?'short':ids.join()==='7,2,3,4,5,6'?'long':'live'
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',+b.dataset.budget===cap);b.setAttribute('aria-pressed',+b.dataset.budget===cap)})
+ el('name').textContent=!cap?'原回答':bad?'保留内容超时':kind==='live'?'自选剪法':'成片试听'
+ el('stamp').textContent=(kind==='live'?(length/24).toFixed(2):({short:'14.00',long:'28.93',source:'38.29'})[kind])+' 秒 · '+ids.length+' 句'+(kind==='live'?' · 跳转预听':' · 实际渲染')
+ el('choices').innerHTML=data.map(q=>{
+  let i=q.id,pos=ids.indexOf(i),pin=locks.has(i)&&cap,first=i===opener&&cap
+  return '<div data-id="'+i+'" class="card '+(pos>=0?'included':'')+'"><span class="num">'+pad(i)+'</span><button class="pick" title="'+q.text+'"><strong>'+q.label+'</strong><time>'+time(q.first)+' · '+(duration(i)/24).toFixed(1)+'s</time></button><button class="tag open '+(first?'op':'')+'" aria-label="第'+i+'句开场" aria-pressed="'+!!first+'" '+(i===6?'disabled title="这句依赖前一句，不能单独开场"':'')+'>'+(first?'开场':'置顶')+'</button><button class="tag lk '+(pin?'lock':'')+'" aria-pressed="'+!!pin+'" aria-label="锁定第'+i+'句">'+(pin?'已锁':'锁定')+'</button><span class="order">'+(pos<0?'·':pad(pos+1))+'</span></div>'
+ }).join('')
+ el('strip').innerHTML=ids.map((id,j)=>'<button data-id="'+id+'" title="'+byId(id).label+'" aria-label="播放第'+id+'句" style="flex:'+duration(id)+';background-image:url(q'+id+'.jpg)"><span>'+pad(id)+' '+(ids.length<=3?' / '+(duration(id)/24).toFixed(1)+'s':'')+'</span></button>').join('')
+ el('msg').className=bad?'warn':''
+ let dep=cap&&locks.has(6)?'第 06 句需连带第 05 句。':''
+ el('msg').textContent=dep+(bad?'至少需要 '+(length/24).toFixed(2)+' 秒，超出 '+((length-cap*24)/24).toFixed(2)+' 秒。已保留整句，请解锁或增加时长。':!cap?'按原始顺序连续播放。点置顶或锁定，开始剪 15 秒版。':cap===15&&kind==='short'?'试试锁定第 04 句。15 秒放不下时，切到 30 秒版，看看哪些句子回来了。':'点置顶换开场，点已选开场恢复原片顺序。锁定的原话会随版本保留。')
+ el('exports').innerHTML=bad?'<span class="muted">超时，暂不可导出</span>':(kind!=='live'?'<a href="'+kind+'.mp4" download>保存 MP4</a>　':'')+'<a id="save" download="remix-scenes.json">剪辑清单 ↓</a>'
+ if(!bad)el('save').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({source:'army.mp4',fps:24,seconds_limit:cap||null,scenes:ids.map((i,j)=>({id:'q'+i,label:byId(i).label,start:byId(i).first/24,end:(!cap&&i<7?byId(i+1).first:byId(i).last)/24,evidence:byId(i).text}))},null,2))
+ playback(0,false)
+}
+el('choices').onclick=e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ const i=+b.closest('.card').dataset.id
+ if(b.classList.contains('pick'))return audition(i)
+ if(!cap){cap=15;opener=0;locks.clear()}
+ if(b.classList.contains('open'))opener=i===opener?0:i
+ else if(locks.has(i))locks.delete(i);else locks.add(i)
+ paint()
+}
+el('strip').onclick=e=>{const b=e.target.closest('button');if(b)playback(ids.indexOf(+b.dataset.id))}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{cap=+b.dataset.budget;paint()}
+el('reset').onclick=()=>{cap=15;locks=new Set([5]);opener=7;paint()}
+el('restart').onclick=()=>playback()
+el('back').onclick=()=>{if(mode==='single')return playback();cap=cap?0:15;paint();playback()}
+paint();follow()
+</script></html>
